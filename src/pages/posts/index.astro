@@ -1,0 +1,13 @@
+---
+import PostList from '../../components/PostList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPosts } from '../../utils';
+
+const posts = await getPosts();
+---
+
+<BaseLayout title="Posts" description="All posts on sajforbes.nz.">
+	<h1>Posts</h1>
+	<p><a href="/tags/">Browse by tag</a></p>
+	<PostList posts={posts} />
+</BaseLayout>

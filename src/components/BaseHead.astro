@@ -1,0 +1,73 @@
+---
+// global.css is imported here so it's included on every page.
+import '../styles/global.css';
+import type { ImageMetadata } from 'astro';
+import { Font, getImage } from 'astro:assets';
+import DefaultImage from '../assets/images/covernarrow.jpg';
+import { GA_MEASUREMENT_ID, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+interface Props {
+	title?: string;
+	description?: string;
+	image?: ImageMetadata;
+	type?: 'website' | 'article';
+	noindex?: boolean;
+}
+
+const {
+	title,
+	description = SITE_DESCRIPTION,
+	image = DefaultImage,
+	type = 'website',
+	noindex = false,
+} = Astro.props;
+
+const fullTitle = title ? `${title} - ${SITE_TITLE}` : SITE_TITLE;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+// Social previews want a ~1200px wide JPEG/PNG, not the full-size original.
+const ogImage = await getImage({ src: image, width: 1200, format: 'jpg' });
+const ogImageURL = new URL(ogImage.src, Astro.site);
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" href="/favicon.ico" />
+<link rel="sitemap" href="/sitemap-index.xml" />
+<link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={new URL('rss.xml', Astro.site)} />
+<meta name="generator" content={Astro.generator} />
+{noindex && <meta name="robots" content="noindex" />}
+
+<Font cssVariable="--font-atkinson" preload />
+
+<link rel="canonical" href={canonicalURL} />
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={SITE_TITLE} />
+<meta property="og:locale" content="en_GB" />
+<meta property="og:url" content={canonicalURL} />
+<meta property="og:title" content={title ?? SITE_TITLE} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={ogImageURL} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@sajforbes" />
+
+{
+	import.meta.env.PROD && (
+		<>
+			<script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} />
+			<script is:inline define:vars={{ GA_MEASUREMENT_ID }}>
+				window.dataLayer = window.dataLayer || [];
+				function gtag() {
+					dataLayer.push(arguments);
+				}
+				gtag('js', new Date());
+				gtag('config', GA_MEASUREMENT_ID);
+			</script>
+		</>
+	)
+}

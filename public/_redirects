@@ -1,0 +1,23 @@
+# Cloudflare redirects (first match wins). Keeps old Jekyll URLs working.
+# https://developers.cloudflare.com/workers/static-assets/redirects/
+
+# Old post URL (Jekyll /:category/:title/)
+/dataanalysis/LanguageLearning-Subreddit-Survey-Exploratory-Analysis  /posts/languagelearning-subreddit-survey-exploratory-analysis/  301
+/dataanalysis/LanguageLearning-Subreddit-Survey-Exploratory-Analysis/ /posts/languagelearning-subreddit-survey-exploratory-analysis/  301
+/dataanalysis/languagelearning-subreddit-survey-exploratory-analysis/ /posts/languagelearning-subreddit-survey-exploratory-analysis/  301
+/dataanalysis  /posts/  301
+/dataanalysis/ /posts/  301
+
+# Old feed and taxonomy pages
+/feed.xml     /rss.xml  301
+/categories   /tags/    301
+/categories/  /tags/    301
+
+# The language guide moved to mondecast.com
+/languageguide/introduction/*    https://mondecast.com/language-guide/introduction/      301
+/languageguide/beforeyoustart/*  https://mondecast.com/language-guide/before-you-start/  301
+/languageguide/resources/*       https://mondecast.com/language-guide/resources/         301
+/languageguide/activities/*      https://mondecast.com/language-guide/activities/        301
+/languageguide/routine/*         https://mondecast.com/language-guide/routine/           301
+/languageguide    https://mondecast.com/language-guide/introduction/  301
+/languageguide/*  https://mondecast.com/language-guide/introduction/  301

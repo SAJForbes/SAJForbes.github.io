@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPosts, tagUrl } from '../../utils';
+
+const posts = await getPosts();
+const counts = new Map<string, number>();
+for (const post of posts) {
+	for (const tag of post.data.tags) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+}
+const tags = [...counts].sort(([a], [b]) => a.localeCompare(b));
+---
+
+<BaseLayout title="Tags" description="Posts on sajforbes.nz by tag.">
+	<h1>Tags</h1>
+	<ul>
+		{
+			tags.map(([tag, count]) => (
+				<li>
+					<a href={tagUrl(tag)}>{tag}</a> ({count})
+				</li>
+			))
+		}
+	</ul>
+</BaseLayout>

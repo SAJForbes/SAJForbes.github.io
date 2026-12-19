@@ -1,0 +1,93 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { postDescription, postUrl } from '../utils';
+import FormattedDate from './FormattedDate.astro';
+
+interface Props {
+	posts: CollectionEntry<'posts'>[];
+}
+
+const { posts } = Astro.props;
+---
+
+<ul class="post-list">
+	{
+		posts.map((post) => (
+			<li>
+				<a href={postUrl(post)}>
+					{post.data.image && (
+						<Image src={post.data.image} width={240} height={160} alt="" fit="cover" />
+					)}
+					<div>
+						<h3>
+							{post.data.title}
+							{post.data.draft && <span class="draft">Draft</span>}
+						</h3>
+						<p class="date">
+							<FormattedDate date={post.data.date} />
+						</p>
+						<p class="excerpt">{postDescription(post, 160)}</p>
+					</div>
+				</a>
+			</li>
+		))
+	}
+</ul>
+<style>
+	.post-list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.post-list li + li {
+		margin-top: 2em;
+	}
+	.post-list a {
+		display: flex;
+		gap: 1.25em;
+		align-items: flex-start;
+		color: inherit;
+		text-decoration: none;
+	}
+	.post-list img {
+		flex-shrink: 0;
+		width: 240px;
+		height: 160px;
+		object-fit: cover;
+	}
+	h3 {
+		margin: 0 0 0.25em;
+		font-size: 1.25em;
+	}
+	.post-list a:hover h3 {
+		color: var(--accent);
+	}
+	.date {
+		margin: 0;
+		font-size: 0.85em;
+		color: rgb(var(--gray));
+	}
+	.excerpt {
+		margin: 0.25em 0 0;
+		font-size: 0.9em;
+	}
+	.draft {
+		margin-left: 0.5em;
+		padding: 0.1em 0.5em;
+		border-radius: 4px;
+		background: #f5c518;
+		font-size: 0.6em;
+		vertical-align: middle;
+	}
+	@media (max-width: 600px) {
+		.post-list a {
+			flex-direction: column;
+		}
+		.post-list img {
+			width: 100%;
+			height: auto;
+			aspect-ratio: 3 / 2;
+		}
+	}
+</style>

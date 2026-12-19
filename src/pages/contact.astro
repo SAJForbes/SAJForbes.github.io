@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// EmailJS (https://dashboard.emailjs.com) sends the form to your inbox.
+// These IDs are public by design: they are visible in the browser either way.
+const EMAILJS = {
+	publicKey: 'PXAML6fws96_Mz5hW',
+	serviceId: 'contact_service',
+	templateId: 'contact_form',
+};
+// reCAPTCHA v2 site key. Only works on domains listed in the reCAPTCHA admin
+// console (add localhost / *.workers.dev there if you want to test elsewhere).
+const RECAPTCHA_SITE_KEY = '6LfpdW4pAAAAAKpS8SfTcvr_NgP0RpacbSFMMnRr';
+---
+
+<BaseLayout title="Contact" description="Get in touch with Simon Forbes.">
+	<script is:inline src="https://www.google.com/recaptcha/api.js" async defer></script>
+
+	<article class="prose">
+		<h1>Contact</h1>
+		<p>I love hearing from people; if you have anything you want to say, feel free to get in touch!</p>
+
+		<div class="thank-you" id="thank-you" role="status" hidden>
+			<p>Thanks for getting in touch!</p>
+			<p>I will reply as soon as I can.</p>
+		</div>
+
+		<form
+			id="contact-form"
+			data-public-key={EMAILJS.publicKey}
+			data-service-id={EMAILJS.serviceId}
+			data-template-id={EMAILJS.templateId}
+		>
+			<label for="user_name">Name</label>
+			<input type="text" id="user_name" name="user_name" autocomplete="name" required />
+
+			<label for="user_email">Email</label>
+			<input type="email" id="user_email" name="user_email" autocomplete="email" required />
+
+			<label for="message">Message</label>
+			<textarea id="message" name="message" rows="6" required></textarea>
+
+			<div class="g-recaptcha" data-sitekey={RECAPTCHA_SITE_KEY}></div>
+
+			<button type="submit" id="send-button">Send Email</button>
+		</form>
+	</article>
+</BaseLayout>
+
+<script>
+	import emailjs from '@emailjs/browser';
+
+	const form = document.querySelector<HTMLFormElement>('#contact-form')!;
+	const button = document.querySelector<HTMLButtonElement>('#send-button')!;
+	const thankYou = document.querySelector<HTMLElement>('#thank-you')!;
+	const { publicKey, serviceId, templateId } = form.dataset;
+
+	emailjs.init({ publicKey: publicKey! });
+
+	form.addEventListener('submit', async (event) => {
+		event.preventDefault();
+		button.disabled = true;
+		button.textContent = 'Sending…';
+		try {
+			await emailjs.sendForm(serviceId!, templateId!, form);
+			form.hidden = true;
+			thankYou.hidden = false;
+		} catch (err) {
+			alert('Sorry, your message could not be sent. Please try again.\n\n' + JSON.stringify(err));
+		} finally {
+			button.disabled = false;
+			button.textContent = 'Send Email';
+		}
+	});
+</script>
+
+<style>
+	form {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25em;
+		max-width: 480px;
+	}
+	label {
+		margin-top: 0.75em;
+		font-size: 0.85em;
+		color: rgb(var(--gray));
+	}
+	input,
+	textarea {
+		padding: 0.4em 0.6em;
+		border: 1px solid rgb(var(--gray));
+		border-radius: 6px;
+		font: inherit;
+		font-size: 16px;
+	}
+	.g-recaptcha {
+		margin-top: 1em;
+	}
+	button {
+		align-self: flex-start;
+		margin-top: 1em;
+		padding: 0.5em 2em;
+		border: none;
+		border-radius: 6px;
+		background: var(--accent);
+		color: #fff;
+		font: inherit;
+		cursor: pointer;
+	}
+	button:disabled {
+		opacity: 0.6;
+		cursor: wait;
+	}
+	.thank-you {
+		padding: 1em 1.5em;
+		border-radius: 10px;
+		background-color: #2e7d32;
+		color: #fff;
+	}
+	.thank-you p {
+		margin: 0.25em 0;
+	}
+</style>

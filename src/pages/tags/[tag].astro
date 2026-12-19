@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import PostList from '../../components/PostList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPosts, slugify } from '../../utils';
+
+export async function getStaticPaths() {
+	const posts = await getPosts();
+	const byTag = new Map<string, { name: string; posts: CollectionEntry<'posts'>[] }>();
+	for (const post of posts) {
+		for (const name of post.data.tags) {
+			const slug = slugify(name);
+			if (!byTag.has(slug)) byTag.set(slug, { name, posts: [] });
+			byTag.get(slug)!.posts.push(post);
+		}
+	}
+	return [...byTag].map(([tag, { name, posts }]) => ({
+		params: { tag },
+		props: { name, posts },
+	}));
+}
+
+interface Props {
+	name: string;
+	posts: CollectionEntry<'posts'>[];
+}
+
+const { name, posts } = Astro.props;
+---
+
+<BaseLayout title={`Posts tagged “${name}”`} description={`Posts tagged “${name}” on sajforbes.nz.`}>
+	<h1>Posts tagged “{name}”</h1>
+	<p><a href="/tags/">All tags</a></p>
+	<PostList posts={posts} />
+</BaseLayout>

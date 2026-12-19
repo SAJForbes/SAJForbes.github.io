@@ -1,0 +1,162 @@
+/*
+  Based on the Astro blog starter, which is based on Bear Blog's default CSS.
+  https://github.com/HermanMartinus/bearblog (MIT licence)
+ */
+
+:root {
+	--accent: #3b5bab;
+	--accent-dark: #263d78;
+	--black: 15, 18, 25;
+	--gray: 96, 115, 159;
+	--gray-light: 229, 233, 240;
+	--gray-dark: 34, 41, 57;
+	--box-shadow:
+		0 2px 6px rgba(var(--gray), 25%), 0 8px 24px rgba(var(--gray), 33%),
+		0 16px 32px rgba(var(--gray), 33%);
+}
+body {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+	font-family: var(--font-atkinson);
+	margin: 0;
+	padding: 0;
+	text-align: left;
+	background: #fff;
+	word-wrap: break-word;
+	overflow-wrap: break-word;
+	color: rgb(var(--gray-dark));
+	font-size: 19px;
+	line-height: 1.7;
+}
+main {
+	flex: 1;
+	width: 760px;
+	max-width: calc(100% - 2em);
+	margin: 0 auto;
+	padding: 3em 1em;
+	box-sizing: border-box;
+}
+main.wide {
+	width: 1100px;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	margin: 1.5em 0 0.5rem 0;
+	color: rgb(var(--black));
+	line-height: 1.2;
+}
+main > :is(h1, h2):first-child,
+.prose > h1:first-child,
+.post-header h1 {
+	margin-top: 0;
+}
+h1 {
+	font-size: 2.6em;
+}
+h2 {
+	font-size: 1.9em;
+}
+h3 {
+	font-size: 1.5em;
+}
+h4 {
+	font-size: 1.25em;
+}
+strong,
+b {
+	font-weight: 700;
+}
+a {
+	color: var(--accent);
+}
+a:hover {
+	color: var(--accent-dark);
+}
+p {
+	margin: 0 0 1em;
+}
+.prose p {
+	margin-bottom: 1.4em;
+}
+table {
+	width: 100%;
+	border-collapse: collapse;
+}
+th,
+td {
+	padding: 0.3em 0.6em;
+	border-bottom: 1px solid rgb(var(--gray-light));
+	text-align: left;
+}
+img {
+	max-width: 100%;
+	height: auto;
+	border-radius: 8px;
+}
+code {
+	padding: 2px 5px;
+	background-color: rgb(var(--gray-light));
+	border-radius: 3px;
+	font-size: 0.875em;
+}
+pre {
+	padding: 1em 1.25em;
+	border: 1px solid rgb(var(--gray-light));
+	border-radius: 8px;
+	font-size: 0.85em;
+	line-height: 1.5;
+	overflow-x: auto;
+}
+pre > code {
+	all: unset;
+}
+blockquote {
+	border-left: 4px solid var(--accent);
+	padding: 0 0 0 20px;
+	margin: 0 0 1.4em;
+	color: rgb(var(--gray));
+}
+hr {
+	border: none;
+	border-top: 1px solid rgb(var(--gray-light));
+}
+@media (max-width: 720px) {
+	body {
+		font-size: 17px;
+	}
+	h1 {
+		font-size: 2em;
+	}
+	main {
+		max-width: 100%;
+		padding: 1.5em 1em;
+	}
+}
+
+.sr-only {
+	border: 0;
+	padding: 0;
+	margin: 0;
+	position: absolute !important;
+	height: 1px;
+	width: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+.skip-link:focus {
+	position: absolute !important;
+	top: 0.5em;
+	left: 0.5em;
+	z-index: 10;
+	width: auto;
+	height: auto;
+	padding: 0.5em 1em;
+	clip-path: none;
+	background: #fff;
+}

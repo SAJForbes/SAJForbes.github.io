@@ -1,0 +1,44 @@
+---
+import { tagUrl } from '../utils';
+
+interface Props {
+	tags: string[];
+}
+
+const { tags } = Astro.props;
+---
+
+{
+	tags.length > 0 && (
+		<ul class="tags" aria-label="Tags">
+			{tags.map((tag) => (
+				<li>
+					<a href={tagUrl(tag)}>{tag}</a>
+				</li>
+			))}
+		</ul>
+	)
+}
+<style>
+	.tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5em;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		font-size: 0.8em;
+	}
+	.tags a {
+		display: inline-block;
+		padding: 0.1em 0.7em;
+		border-radius: 999px;
+		background: rgb(var(--gray-light));
+		color: rgb(var(--gray-dark));
+		text-decoration: none;
+	}
+	.tags a:hover {
+		background: var(--accent);
+		color: white;
+	}
+</style>

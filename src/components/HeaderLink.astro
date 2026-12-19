@@ -1,0 +1,20 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'a'>;
+
+const { href, class: className, ...props } = Astro.props;
+const isExternal = typeof href === 'string' && /^https?:\/\//.test(href);
+const firstSegment = (path: string) => path.split('/').filter(Boolean)[0] ?? '';
+const isActive =
+	!isExternal && firstSegment(Astro.url.pathname) === firstSegment(String(href));
+---
+
+<a
+	href={href}
+	class:list={[className, { active: isActive }]}
+	aria-current={isActive ? 'page' : undefined}
+	{...props}
+>
+	<slot />
+</a>
