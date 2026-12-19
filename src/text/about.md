@@ -1,5 +1,4 @@
 ---
-layout: ../layouts/PageLayout.astro
 title: About
 description: About Simon Forbes and sajforbes.nz.
 ---

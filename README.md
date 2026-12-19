@@ -79,7 +79,8 @@ live site.
 public/            Copied as-is: favicon, robots.txt, _redirects, _headers
 src/consts.ts      Site title, navigation, social links, analytics ID
 src/content/posts/ Blog posts
-src/pages/         One file per page (about.md, contact.astro, …)
+src/pages/         One file per page (index.astro, contact.astro, …)
+src/text/about.md  About text, shown on the home page and at /about/
 src/layouts/       Page templates
 src/components/    Header, footer, post list, etc.
 src/styles/        Global CSS

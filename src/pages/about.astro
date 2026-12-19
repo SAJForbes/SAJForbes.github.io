@@ -1,0 +1,12 @@
+---
+// The About text lives in src/text/about.md (also shown on the home page); edit it there.
+import { Content as AboutText, frontmatter } from '../text/about.md';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title={frontmatter.title} description={frontmatter.description}>
+	<article class="prose">
+		<h1>{frontmatter.title}</h1>
+		<AboutText />
+	</article>
+</BaseLayout>
