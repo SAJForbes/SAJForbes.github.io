@@ -25,8 +25,9 @@
 	//   CONTACT_TO            Address that receives contact form messages
 	"observability": { "enabled": true },
 	// Each non-production branch/commit gets its own preview URL.
-	"preview_urls": true
-	// Uncomment once you're ready to point the domain at this Worker
-	// (also add www.sajforbes.nz in the dashboard, or a redirect rule):
-	// "routes": [{ "pattern": "sajforbes.nz", "custom_domain": true }]
+	"preview_urls": true,
+	"routes": [
+		{ "pattern": "sajforbes.nz", "custom_domain": true },
+		{ "pattern": "www.sajforbes.nz", "custom_domain": true }
+	]
 }
