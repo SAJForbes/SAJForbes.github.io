@@ -24,8 +24,12 @@
 	//   TURNSTILE_SECRET_KEY  Turnstile widget secret key
 	//   CONTACT_TO            Address that receives contact form messages
 	"observability": { "enabled": true },
+	// Keep the sajforbes-nz.<account>.workers.dev address, which branch preview URLs also use.
+	// (With custom domains below, it would otherwise be switched off.)
+	"workers_dev": true,
 	// Each non-production branch/commit gets its own preview URL.
 	"preview_urls": true,
+	// The live domains. Cloudflare creates their DNS records and certificates on deploy.
 	"routes": [
 		{ "pattern": "sajforbes.nz", "custom_domain": true },
 		{ "pattern": "www.sajforbes.nz", "custom_domain": true }
