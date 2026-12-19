@@ -10,7 +10,7 @@ export const SITE_TIMEZONE = 'Pacific/Auckland';
 
 // Cloudflare Turnstile site key for the contact form (public by design).
 // Cloudflare dashboard → Turnstile → your widget. The matching secret key is a Worker secret.
-export const TURNSTILE_SITE_KEY = 'REPLACE_WITH_TURNSTILE_SITE_KEY';
+export const TURNSTILE_SITE_KEY = '0x4AAAAAAG3976TeRr3pES6h';
 
 // Google Analytics 4 measurement ID (only loaded on production builds).
 export const GA_MEASUREMENT_ID = 'G-7QX2CQ6KL3';
