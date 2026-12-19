@@ -8,17 +8,17 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "check": "astro check",
-    "build": "astro check && astro build",
+    "check": "astro check && tsc -p worker",
+    "build": "npm run check && astro build",
     "preview": "astro build && wrangler dev",
     "deploy": "astro build && wrangler deploy",
+    "cf-typegen": "wrangler types ./worker/worker-configuration.d.ts",
     "astro": "astro"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.0",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
-    "@emailjs/browser": "^5.0.3",
     "astro": "^7.5.2",
     "sharp": "^0.35.0"
   },

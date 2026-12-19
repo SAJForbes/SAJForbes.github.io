@@ -49,6 +49,24 @@ Text here. Images: ![Alt text](./chart.png)
 
 It will appear at `/posts/my-new-post/`. Images are resized and converted to WebP automatically.
 
+## Contact form
+
+The form on `/contact/` posts to `/api/contact`, handled by a small Worker script
+(`worker/index.ts`). It checks the Cloudflare Turnstile token, then emails the message with
+Cloudflare Email Sending from `contact@forms.sajforbes.nz`, with the visitor as Reply-To.
+Zoho still handles all normal mail for `@sajforbes.nz`; Cloudflare's records live only under
+`forms.sajforbes.nz`.
+
+Settings:
+
+- `TURNSTILE_SITE_KEY` in `src/consts.ts` (public).
+- Worker secrets `TURNSTILE_SECRET_KEY` and `CONTACT_TO` (Cloudflare dashboard → Worker → Settings →
+  Variables and Secrets).
+
+Local testing: `cp .dev.vars.example .dev.vars`, then `npm run preview`. On localhost the page uses
+Turnstile's test key and Wrangler doesn't send email: it prints it and saves it under `.wrangler/`.
+After changing `wrangler.jsonc`, run `npm run cf-typegen` to refresh the Worker's types.
+
 ## Deploying
 
 Pushing to `main` on GitHub triggers a Cloudflare Workers Build (`npm run build`, then
@@ -65,5 +83,6 @@ src/pages/         One file per page (about.md, contact.astro, …)
 src/layouts/       Page templates
 src/components/    Header, footer, post list, etc.
 src/styles/        Global CSS
+worker/            Cloudflare Worker script (contact form API only)
 wrangler.jsonc     Cloudflare configuration
 ```

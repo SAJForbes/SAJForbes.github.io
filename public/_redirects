@@ -14,10 +14,10 @@
 /categories/  /tags/    301
 
 # The language guide moved to mondecast.com
+/languageguide    https://mondecast.com/language-guide/introduction/  301
 /languageguide/introduction/*    https://mondecast.com/language-guide/introduction/      301
 /languageguide/beforeyoustart/*  https://mondecast.com/language-guide/before-you-start/  301
 /languageguide/resources/*       https://mondecast.com/language-guide/resources/         301
 /languageguide/activities/*      https://mondecast.com/language-guide/activities/        301
 /languageguide/routine/*         https://mondecast.com/language-guide/routine/           301
-/languageguide    https://mondecast.com/language-guide/introduction/  301
 /languageguide/*  https://mondecast.com/language-guide/introduction/  301

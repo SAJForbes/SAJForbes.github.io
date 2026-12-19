@@ -5,6 +5,11 @@
 
 - Static Astro site (no adapter, `output: 'static'`), served by Cloudflare Workers static assets
   from `dist/` (see `wrangler.jsonc`). Deployed by Workers Builds on push to `main`.
+- Pages are static; `worker/index.ts` runs only for `/api/*` (contact form: Turnstile check, then
+  Cloudflare Email Sending from `contact@forms.sajforbes.nz`). It has its own tsconfig and is
+  excluded from Astro's. Regenerate its types with `npm run cf-typegen` after editing wrangler.jsonc.
+- `sajforbes.nz` mail is Zoho (MX/SPF on the apex). Never enable Cloudflare Email Routing on the apex
+  or add a DMARC record there without asking: it would break or change Zoho mail.
 - Package manager is npm. Commit `package-lock.json`.
 - Verify changes with `npm run build` (runs `astro check` first), then `npm run preview` to test
   under the Cloudflare runtime (redirects, headers, 404).

@@ -3,12 +3,27 @@
 	// Must match the Worker name in the Cloudflare dashboard, or Workers Builds fails.
 	"name": "sajforbes-nz",
 	"compatibility_date": "2026-12-19",
-	// Static site: no Worker script, Cloudflare just serves the built files.
+	// Small script that only handles the contact form (worker/index.ts).
+	"main": "./worker/index.ts",
 	"assets": {
 		"directory": "./dist",
+		"binding": "ASSETS",
 		// Serve dist/404.html (with a 404 status) for unknown URLs.
-		"not_found_handling": "404-page"
+		"not_found_handling": "404-page",
+		// Only these paths run the script; every page is served straight from ./dist.
+		"run_worker_first": ["/api/*"]
 	},
+	// Cloudflare Email Sending. The sender domain forms.sajforbes.nz is onboarded in the dashboard.
+	"send_email": [
+		{
+			"name": "EMAIL",
+			"allowed_sender_addresses": ["contact@forms.sajforbes.nz"]
+		}
+	],
+	// Secrets (set in the dashboard or with `npx wrangler secret put <NAME>`, locally in .dev.vars):
+	//   TURNSTILE_SECRET_KEY  Turnstile widget secret key
+	//   CONTACT_TO            Address that receives contact form messages
+	"observability": { "enabled": true },
 	// Each non-production branch/commit gets its own preview URL.
 	"preview_urls": true
 	// Uncomment once you're ready to point the domain at this Worker

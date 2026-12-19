@@ -1,0 +1,6 @@
+# Copy to .dev.vars for local testing with `npm run preview`. (.dev.vars is git-ignored.)
+# These are Cloudflare's Turnstile test keys: they always pass and only work with the
+# test site key the contact page uses on localhost.
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+# Locally, emails are not sent: Wrangler prints them and saves them to files instead.
+CONTACT_TO=you@example.com
